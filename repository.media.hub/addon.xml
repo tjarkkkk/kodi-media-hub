@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version='1.0' encoding='utf-8'?>
 <addon id="repository.media.hub" name="Media Hub Repository" version="1.0.0" provider-name="Media Hub">
     <extension point="xbmc.addon.repository" name="Media Hub Repository">
         <dir minversion="20.0.0">
-            <info compressed="false">https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/addons.xml</info>
-            <checksum>https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/addons.xml.md5</checksum>
-            <datadir zip="true">https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/</datadir>
+            <info compressed="false">https://tjarkkkk.github.io/kodi-media-hub/addons.xml</info>
+            <checksum>https://tjarkkkk.github.io/kodi-media-hub/addons.xml.md5</checksum>
+            <datadir zip="true">https://tjarkkkk.github.io/kodi-media-hub/</datadir>
         </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
