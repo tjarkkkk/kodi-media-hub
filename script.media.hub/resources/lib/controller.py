@@ -19,6 +19,8 @@ from resources.lib.models import CAT_DOKU, CAT_LIVE, CAT_MOVIE, CAT_SERIES, Medi
 from resources.lib.player import MediaHubPlayer
 from resources.lib.storage import StorageManager
 
+RUNNING_PROP = "MediaHub.IsRunning"
+
 _BaseWindowXML = xbmcgui.WindowXML if xbmcgui is not None else object
 _BaseWindowXMLDialog = xbmcgui.WindowXMLDialog if xbmcgui is not None else object
 
@@ -385,24 +387,42 @@ class MediaHubWindow(_BaseWindowXML):
 
     def _load_all_feeds_worker(self) -> None:
         try:
+            # Render instant curated German Free-TV channels immediately (<100ms perceived startup)
+            instant_live = self.adapters.livetv._build_curated_items()
+            if instant_live and not self._closed:
+                with self._data_lock:
+                    self._rows_data["live"] = instant_live
+                self._render_row("live")
+                self._apply_row_visibility()
+                self._focus_first_populated_row()
+
             sections = self.adapters.fetch_all_sections()
             if self._closed:
                 return
             with self._data_lock:
-                self._rows_data["live"] = sections.get("live", [])
+                self._rows_data["live"] = sections.get("live", []) or instant_live
                 self._rows_data["highlights"] = sections.get("highlights", [])
                 self._rows_data["series"] = sections.get("series", [])
                 self._rows_data["doku"] = sections.get("doku", [])
                 self._rows_data["movies"] = sections.get("movies", [])
 
             self._render_all_rows()
-            self._focus_first_populated_row()
+            # Keep user focus if they already started navigating; otherwise focus first row
+            try:
+                focused = self.getFocusId()
+            except Exception:
+                focused = 0
+            if focused not in ROW_CONTROLS.values() and not self._search_overlay_open:
+                self._focus_first_populated_row()
+            else:
+                self._sync_hero_from_control(focused)
+
             total = sum(len(v) for k, v in self._rows_data.items() if k != "continue")
-            self.setProperty("Status.Loading", "{} Titel bereit  •  B = Zurück".format(total))
+            self.setProperty("Status.Loading", "{} Titel bereit".format(total))
         except Exception as exc:
             _log("Initial feed loading failed: {}".format(exc), "WARNING")
             if not self._closed:
-                self.setProperty("Status.Loading", "Offline-Modus / Teilweise geladen")
+                self.setProperty("Status.Loading", "Offline / Teilweise geladen")
 
     # ------------------------------------------------------------------
     # Row Rendering & Filtering
@@ -436,7 +456,7 @@ class MediaHubWindow(_BaseWindowXML):
             _log("Render error for row {}: {}".format(row_key, exc), "DEBUG")
 
     def _apply_row_visibility(self) -> None:
-        """Toggle row visibility based on active quick filter and whether row has items."""
+        """Toggle row visibility and compute exact mutually-exclusive Nav.<id>.Up/Down links."""
         allowed_by_filter = {
             "all": {"continue", "live", "highlights", "series", "doku", "movies"},
             "live": {"live"},
@@ -445,12 +465,29 @@ class MediaHubWindow(_BaseWindowXML):
             "movie": {"movies"},
         }
         allowed = allowed_by_filter.get(self._active_filter, allowed_by_filter["all"])
+        row_order = ("continue", "live", "highlights", "series", "doku", "movies")
+        visible_ids: List[int] = []
 
         with self._data_lock:
-            for row_key, prop_name in ROW_VIS_PROPS.items():
+            for row_key in row_order:
+                prop_name = ROW_VIS_PROPS[row_key]
                 has_items = len(self._rows_data.get(row_key, [])) > 0
                 is_visible = has_items and (row_key in allowed)
                 self.setProperty(prop_name, "1" if is_visible else "")
+                if is_visible:
+                    visible_ids.append(ROW_CONTROLS[row_key])
+
+        # Compute exact mutually-exclusive navigation properties for Kodi XML <onup>/<ondown>
+        self.setProperty("Nav.Top.Down", str(visible_ids[0]) if visible_ids else "")
+        for cid in ROW_CONTROLS.values():
+            self.setProperty("Nav.{}.Up".format(cid), "200")
+            self.setProperty("Nav.{}.Down".format(cid), "")
+
+        for idx, cid in enumerate(visible_ids):
+            up_target = "200" if idx == 0 else str(visible_ids[idx - 1])
+            down_target = str(visible_ids[idx + 1]) if (idx + 1) < len(visible_ids) else ""
+            self.setProperty("Nav.{}.Up".format(cid), up_target)
+            self.setProperty("Nav.{}.Down".format(cid), down_target)
 
     def _update_filter_labels(self) -> None:
         for key, text in FILTER_LABELS.items():
@@ -601,23 +638,25 @@ class MediaHubWindow(_BaseWindowXML):
             return
         statuses = self.adapters.get_optional_sources_status(refresh=True)
         lines = [
+            "Autostart & Add-on-Einstellungen öffnen...",
+            "Cache leeren & alle Feeds neu laden",
+            "----------------------------------------------",
             "Aktiv: Öffentlich-Rechtliche (20+ Sender via MediathekViewWeb)",
             "Aktiv: Live-TV & Sport (Free-TV HLS + M3U)",
             "Aktiv: Netzkino & Pluto TV Direkt-Fallback",
-            "----------------------------------------------",
         ]
         for st in statuses:
             state = "Installiert (JSON-RPC aktiv)" if st["installed"] else (
                 "Direkt-Fallback aktiv" if st["has_direct_fallback"] else "Optional (nicht installiert)"
             )
             lines.append("{}: {}  [{}]".format(st["name"], state, st["addon_id"]))
-        lines.append("----------------------------------------------")
-        lines.append("Cache leeren & alle Feeds neu laden")
 
-        idx = xbmcgui.Dialog().select("Media Hub — Quellen & Status", lines)
-        if idx == len(lines) - 1:
+        idx = xbmcgui.Dialog().select("Media Hub — Optionen & Quellen", lines)
+        if idx == 0 and xbmcaddon is not None:
+            xbmcaddon.Addon(ADDON_ID).openSettings()
+        elif idx == 1:
             removed = self.storage.clear_cache()
-            self.setProperty("Status.Loading", "Cache geleert ({}) — lade neu...".format(removed))
+            self.setProperty("Status.Loading", "Cache geleert ({})...".format(removed))
             self._start_initial_load()
 
     # ------------------------------------------------------------------
@@ -720,21 +759,30 @@ def launch() -> None:
     if xbmcaddon is None or xbmcgui is None:
         raise RuntimeError("Media Hub must be launched inside Kodi.")
 
-    addon = xbmcaddon.Addon(ADDON_ID)
-    addon_path = addon.getAddonInfo("path")
-    storage = StorageManager()
-    adapters = AdapterManager(storage)
-    player = MediaHubPlayer(storage)
+    home_win = xbmcgui.Window(10000)
+    if home_win.getProperty(RUNNING_PROP) == "1":
+        _log("Media Hub is already open; ignoring duplicate launch.", "INFO")
+        return
 
-    window = MediaHubWindow(
-        "main.xml",
-        addon_path,
-        "Default",
-        "1080i",
-        addon_path=addon_path,
-        storage=storage,
-        adapters=adapters,
-        player=player,
-    )
-    window.doModal()
-    del window
+    home_win.setProperty(RUNNING_PROP, "1")
+    try:
+        addon = xbmcaddon.Addon(ADDON_ID)
+        addon_path = addon.getAddonInfo("path")
+        storage = StorageManager()
+        adapters = AdapterManager(storage)
+        player = MediaHubPlayer(storage)
+
+        window = MediaHubWindow(
+            "main.xml",
+            addon_path,
+            "Default",
+            "1080i",
+            addon_path=addon_path,
+            storage=storage,
+            adapters=adapters,
+            player=player,
+        )
+        window.doModal()
+        del window
+    finally:
+        home_win.clearProperty(RUNNING_PROP)

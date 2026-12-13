@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.media.hub" name="Media Hub" version="1.0.0" provider-name="Media Hub">
+<addon id="script.media.hub" name="Media Hub" version="1.1.0" provider-name="Media Hub">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.requests" version="2.22.0"/>
@@ -12,6 +12,7 @@
     <extension point="xbmc.python.script" library="default.py">
         <provides>video</provides>
     </extension>
+    <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="de_DE">Moderner Streaming-Hub für Öffentlich-Rechtliche, kostenlose FAST-Sender und Live-TV</summary>
         <summary lang="en_GB">Modern Streaming Hub for German Public TV, free FAST channels, and Live TV</summary>

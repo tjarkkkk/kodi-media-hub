@@ -16,77 +16,78 @@
             <texture>modal_scrim.png</texture>
         </control>
 
-        <!-- Centered Series / Episode Modal Container -->
+        <!-- Centered Series / Episode Modal Container (System Design) -->
         <control type="group">
             <left>160</left>
             <top>70</top>
             <width>1600</width>
             <height>940</height>
 
-            <!-- Elevated Surface -->
+            <!-- Elevated Surface (#151821) -->
             <control type="image">
                 <left>0</left>
                 <top>0</top>
                 <width>1600</width>
                 <height>940</height>
-                <texture border="24">modal_bg.png</texture>
+                <texture border="28">modal_bg.png</texture>
             </control>
 
-            <!-- Series Hero Header Backdrop -->
+            <!-- Stage Header Backdrop (Clipped Rounded Corners) -->
             <control type="image">
-                <left>4</left>
-                <top>4</top>
-                <width>1592</width>
-                <height>290</height>
+                <left>24</left>
+                <top>24</top>
+                <width>1552</width>
+                <height>264</height>
+                <texture>stage_bg.png</texture>
+            </control>
+            <control type="image">
+                <left>24</left>
+                <top>24</top>
+                <width>1552</width>
+                <height>264</height>
                 <aspectratio>scale</aspectratio>
-                <texture fallback="fallback_fanart.png">$INFO[Window.Property(Detail.Fanart)]</texture>
+                <colordiffuse>BBFFFFFF</colordiffuse>
+                <texture diffuse="hero_mask.png" fallback="fallback_fanart.png">$INFO[Window.Property(Detail.Fanart)]</texture>
             </control>
             <control type="image">
-                <left>4</left>
-                <top>4</top>
-                <width>1592</width>
-                <height>290</height>
-                <texture>hero_gradient_left.png</texture>
-            </control>
-            <control type="image">
-                <left>4</left>
-                <top>94</top>
-                <width>1592</width>
-                <height>204</height>
-                <texture>hero_gradient_bottom.png</texture>
+                <left>24</left>
+                <top>24</top>
+                <width>1552</width>
+                <height>264</height>
+                <texture diffuse="hero_mask.png">hero_gradient_left.png</texture>
             </control>
 
             <!-- Source Badge -->
             <control type="image">
-                <left>48</left>
-                <top>36</top>
-                <width>150</width>
-                <height>32</height>
-                <texture border="8">badge_source.png</texture>
+                <left>60</left>
+                <top>48</top>
+                <width>146</width>
+                <height>30</height>
+                <texture border="10">badge_source.png</texture>
             </control>
             <control type="label">
-                <left>52</left>
-                <top>36</top>
-                <width>142</width>
-                <height>32</height>
+                <left>64</left>
+                <top>48</top>
+                <width>138</width>
+                <height>30</height>
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>font12</font>
-                <textcolor>FFFFFFFF</textcolor>
+                <textcolor>FFF6F1E6</textcolor>
                 <label>$INFO[Window.Property(Detail.Source)]</label>
             </control>
 
             <!-- Close Button -->
             <control type="button" id="403">
-                <left>1344</left>
-                <top>30</top>
+                <left>1336</left>
+                <top>44</top>
                 <width>212</width>
-                <height>50</height>
+                <height>48</height>
                 <font>font13</font>
                 <align>center</align>
                 <aligny>center</aligny>
-                <textcolor>FFF8FAFC</textcolor>
-                <focusedcolor>FF0B0D14</focusedcolor>
+                <textcolor>FFF6F1E6</textcolor>
+                <focusedcolor>FF14213A</focusedcolor>
                 <texturefocus border="24">btn_focus.png</texturefocus>
                 <texturenofocus border="24">btn_bg.png</texturenofocus>
                 <ondown>401</ondown>
@@ -95,142 +96,142 @@
 
             <!-- Series Title & Meta -->
             <control type="label">
-                <left>48</left>
-                <top>80</top>
+                <left>60</left>
+                <top>90</top>
                 <width>1240</width>
-                <height>54</height>
+                <height>52</height>
                 <font>font30_title</font>
-                <textcolor>FFFFFFFF</textcolor>
+                <textcolor>FFF6F1E6</textcolor>
                 <scroll>true</scroll>
                 <label>$INFO[Window.Property(Detail.Title)]</label>
             </control>
             <control type="label">
-                <left>48</left>
-                <top>136</top>
+                <left>60</left>
+                <top>144</top>
                 <width>1200</width>
-                <height>32</height>
+                <height>30</height>
                 <font>font14</font>
-                <textcolor>FF93C5FD</textcolor>
+                <textcolor>FFE8744A</textcolor>
                 <label>$INFO[Window.Property(Detail.Subtitle)]</label>
             </control>
             <control type="textbox">
-                <left>48</left>
-                <top>176</top>
-                <width>1480</width>
-                <height>92</height>
+                <left>60</left>
+                <top>182</top>
+                <width>1460</width>
+                <height>90</height>
                 <font>font13</font>
-                <textcolor>FFE2E8F0</textcolor>
+                <textcolor>FFD8D3C8</textcolor>
                 <label>$INFO[Window.Property(Detail.Plot)]</label>
             </control>
 
             <!-- Season Selector Row -->
             <control type="list" id="401">
                 <left>48</left>
-                <top>304</top>
+                <top>306</top>
                 <width>1504</width>
-                <height>56</height>
+                <height>54</height>
                 <orientation>horizontal</orientation>
                 <scrolltime>160</scrolltime>
                 <onup>403</onup>
                 <ondown>402</ondown>
-                <itemlayout width="210" height="54">
+                <itemlayout width="206" height="52">
                     <control type="group">
                         <left>0</left>
                         <top>0</top>
-                        <width>196</width>
-                        <height>50</height>
+                        <width>192</width>
+                        <height>48</height>
                         <control type="image">
                             <left>0</left>
                             <top>0</top>
-                            <width>196</width>
-                            <height>50</height>
-                            <texture border="22">btn_bg.png</texture>
+                            <width>192</width>
+                            <height>48</height>
+                            <texture border="24">btn_bg.png</texture>
                         </control>
                         <control type="label">
                             <left>10</left>
                             <top>0</top>
-                            <width>176</width>
-                            <height>50</height>
+                            <width>172</width>
+                            <height>48</height>
                             <align>center</align>
                             <aligny>center</aligny>
                             <font>font13</font>
-                            <textcolor>FFE2E8F0</textcolor>
+                            <textcolor>FFF6F1E6</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout width="210" height="54">
+                <focusedlayout width="206" height="52">
                     <control type="group">
                         <left>0</left>
                         <top>0</top>
-                        <width>196</width>
-                        <height>50</height>
+                        <width>192</width>
+                        <height>48</height>
                         <control type="image">
                             <left>0</left>
                             <top>0</top>
-                            <width>196</width>
-                            <height>50</height>
-                            <texture border="22">btn_focus.png</texture>
+                            <width>192</width>
+                            <height>48</height>
+                            <texture border="24">btn_focus.png</texture>
                         </control>
                         <control type="label">
                             <left>10</left>
                             <top>0</top>
-                            <width>176</width>
-                            <height>50</height>
+                            <width>172</width>
+                            <height>48</height>
                             <align>center</align>
                             <aligny>center</aligny>
                             <font>font13</font>
-                            <textcolor>FF0B0D14</textcolor>
+                            <textcolor>FF14213A</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </control>
                 </focusedlayout>
             </control>
 
-            <!-- Episode List Header / Loading Status -->
+            <!-- Episode List Header -->
             <control type="label">
                 <left>48</left>
                 <top>372</top>
                 <width>1504</width>
-                <height>30</height>
-                <font>font13</font>
-                <textcolor>FF94A3B8</textcolor>
+                <height>28</height>
+                <font>font12</font>
+                <textcolor>FF8E8A82</textcolor>
                 <label>$INFO[Window.Property(Detail.EpisodeStatus)]</label>
             </control>
 
             <!-- Vertical Episodes List -->
             <control type="list" id="402">
                 <left>48</left>
-                <top>410</top>
+                <top>408</top>
                 <width>1504</width>
-                <height>504</height>
+                <height>506</height>
                 <orientation>vertical</orientation>
                 <scrolltime>160</scrolltime>
                 <onup>401</onup>
-                <itemlayout width="1504" height="122">
+                <itemlayout width="1504" height="124">
                     <control type="group">
                         <left>0</left>
-                        <top>4</top>
+                        <top>5</top>
                         <width>1504</width>
-                        <height>112</height>
+                        <height>114</height>
                         <control type="image">
                             <left>0</left>
                             <top>0</top>
                             <width>1504</width>
-                            <height>112</height>
-                            <texture border="12">episode_bg.png</texture>
+                            <height>114</height>
+                            <texture border="16">episode_bg.png</texture>
                         </control>
                         <control type="image">
                             <left>12</left>
                             <top>10</top>
-                            <width>164</width>
-                            <height>92</height>
+                            <width>168</width>
+                            <height>94</height>
                             <aspectratio>scale</aspectratio>
-                            <texture fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <texture diffuse="ep_thumb_mask.png" fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>16</left>
-                            <top>94</top>
+                            <left>18</left>
+                            <top>95</top>
                             <width>156</width>
                             <height>5</height>
                             <visible>!String.IsEmpty(ListItem.Property(HasResume))</visible>
@@ -239,12 +240,12 @@
                             <info>ListItem.PercentPlayed</info>
                         </control>
                         <control type="label">
-                            <left>196</left>
+                            <left>200</left>
                             <top>12</top>
                             <width>1040</width>
                             <height>32</height>
                             <font>font14</font>
-                            <textcolor>FFF8FAFC</textcolor>
+                            <textcolor>FFF6F1E6</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                         <control type="label">
@@ -254,44 +255,44 @@
                             <height>32</height>
                             <align>right</align>
                             <font>font12</font>
-                            <textcolor>FF93C5FD</textcolor>
+                            <textcolor>FFE8744A</textcolor>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
                         <control type="textbox">
-                            <left>196</left>
+                            <left>200</left>
                             <top>46</top>
-                            <width>1280</width>
+                            <width>1276</width>
                             <height>56</height>
                             <font>font12</font>
-                            <textcolor>FF94A3B8</textcolor>
+                            <textcolor>FF8E8A82</textcolor>
                             <label>$INFO[ListItem.Plot]</label>
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout width="1504" height="122">
+                <focusedlayout width="1504" height="124">
                     <control type="group">
                         <left>0</left>
-                        <top>4</top>
+                        <top>5</top>
                         <width>1504</width>
-                        <height>112</height>
+                        <height>114</height>
                         <control type="image">
                             <left>0</left>
                             <top>0</top>
                             <width>1504</width>
-                            <height>112</height>
-                            <texture border="12">episode_focus.png</texture>
+                            <height>114</height>
+                            <texture border="16">episode_focus.png</texture>
                         </control>
                         <control type="image">
                             <left>12</left>
                             <top>10</top>
-                            <width>164</width>
-                            <height>92</height>
+                            <width>168</width>
+                            <height>94</height>
                             <aspectratio>scale</aspectratio>
-                            <texture fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <texture diffuse="ep_thumb_mask.png" fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>16</left>
-                            <top>94</top>
+                            <left>18</left>
+                            <top>95</top>
                             <width>156</width>
                             <height>5</height>
                             <visible>!String.IsEmpty(ListItem.Property(HasResume))</visible>
@@ -300,7 +301,7 @@
                             <info>ListItem.PercentPlayed</info>
                         </control>
                         <control type="label">
-                            <left>196</left>
+                            <left>200</left>
                             <top>12</top>
                             <width>1040</width>
                             <height>32</height>
@@ -316,16 +317,16 @@
                             <height>32</height>
                             <align>right</align>
                             <font>font12</font>
-                            <textcolor>FFFFFFFF</textcolor>
+                            <textcolor>FFF6F1E6</textcolor>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
                         <control type="textbox">
-                            <left>196</left>
+                            <left>200</left>
                             <top>46</top>
-                            <width>1280</width>
+                            <width>1276</width>
                             <height>56</height>
                             <font>font12</font>
-                            <textcolor>FFE2E8F0</textcolor>
+                            <textcolor>FFD8D3C8</textcolor>
                             <label>$INFO[ListItem.Plot]</label>
                         </control>
                     </control>

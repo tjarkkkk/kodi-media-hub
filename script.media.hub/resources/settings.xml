@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings>
+    <category label="Allgemein">
+        <setting id="autostart" type="bool" label="Media Hub beim Kodi-Start automatisch öffnen" default="true"/>
+        <setting id="autostart_delay" type="slider" label="Startverzögerung (Sekunden)" default="2" range="1,1,10" option="int" enable="eq(-1,true)"/>
+    </category>
+</settings>
