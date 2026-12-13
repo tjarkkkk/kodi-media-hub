@@ -34,6 +34,9 @@ ACTION_MOVE_UP = 3
 ACTION_MOVE_DOWN = 4
 ACTION_PAGE_UP = 5
 ACTION_PAGE_DOWN = 6
+ACTION_ANALOG_MOVE = 49
+ACTION_MOUSE_WHEEL_UP = 104
+ACTION_MOUSE_WHEEL_DOWN = 105
 ACTION_MOUSE_MOVE = 107
 
 NAV_ACTIONS = {
@@ -43,6 +46,9 @@ NAV_ACTIONS = {
     ACTION_MOVE_DOWN,
     ACTION_PAGE_UP,
     ACTION_PAGE_DOWN,
+    ACTION_ANALOG_MOVE,
+    ACTION_MOUSE_WHEEL_UP,
+    ACTION_MOUSE_WHEEL_DOWN,
     ACTION_MOUSE_MOVE,
 }
 BACK_ACTIONS = {ACTION_PREVIOUS_MENU, ACTION_NAV_BACK}
@@ -195,7 +201,7 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
         self.setProperty("Detail.Fanart", self.series_item.fanart or "fallback_fanart.png")
 
         if self._all_episodes:
-            self._populate_seasons_and_episodes()
+            self._populate_seasons_and_episodes(force_focus=True)
             self.setProperty("Detail.EpisodeStatus", "Lade weitere Episoden...")
         else:
             self.setProperty("Detail.EpisodeStatus", "Lade Episoden...")
@@ -215,18 +221,21 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
             if fetched:
                 self._all_episodes = fetched
                 self.series_item.episodes = fetched
-            self._populate_seasons_and_episodes()
+            self._populate_seasons_and_episodes(force_focus=False)
         except Exception as exc:
             _log("Failed loading episodes: {}".format(exc), "WARNING")
             if not self._closed:
                 self.setProperty("Detail.EpisodeStatus", "Episoden konnten nicht vollständig geladen werden.")
 
-    def _populate_seasons_and_episodes(self) -> None:
+    def _populate_seasons_and_episodes(self, force_focus: bool = False) -> None:
         seasons = sorted({ep.season for ep in self._all_episodes if ep.season > 0})
         self._season_choices = [0] + seasons if seasons else [0]
+        if self._selected_season not in self._season_choices:
+            self._selected_season = 0
 
         try:
             season_ctrl = self.getControl(CTRL_DETAIL_SEASONS)
+            prev_season_pos = season_ctrl.getSelectedPosition()
             season_ctrl.reset()
             for s_num in self._season_choices:
                 label = "Alle Staffeln" if s_num == 0 else "Staffel {}".format(s_num)
@@ -235,12 +244,14 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
                 li = xbmcgui.ListItem(label=label)
                 li.setProperty("SeasonNum", str(s_num))
                 season_ctrl.addItem(li)
+            if 0 <= prev_season_pos < len(self._season_choices):
+                season_ctrl.selectItem(prev_season_pos)
         except Exception as exc:
             _log("Season list update error: {}".format(exc), "DEBUG")
 
-        self._apply_season_filter(self._selected_season)
+        self._apply_season_filter(self._selected_season, force_focus=force_focus)
 
-    def _apply_season_filter(self, season_num: int) -> None:
+    def _apply_season_filter(self, season_num: int, force_focus: bool = True) -> None:
         self._selected_season = season_num
         if season_num == 0:
             filtered = list(self._all_episodes)
@@ -250,6 +261,7 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
         self._visible_episodes = filtered
         try:
             ep_ctrl = self.getControl(CTRL_DETAIL_EPISODES)
+            prev_ep_pos = ep_ctrl.getSelectedPosition()
             ep_ctrl.reset()
             for idx, ep in enumerate(filtered, start=1):
                 code = ep.episode_code
@@ -275,7 +287,12 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
             self.setProperty("Detail.EpisodeStatus", status)
 
             if filtered:
-                self.setFocusId(CTRL_DETAIL_EPISODES)
+                if not force_focus and 0 <= prev_ep_pos < len(filtered):
+                    ep_ctrl.selectItem(prev_ep_pos)
+                if force_focus:
+                    self.setFocusId(CTRL_DETAIL_EPISODES)
+            else:
+                self.setFocusId(CTRL_DETAIL_CLOSE)
         except Exception as exc:
             _log("Episode list render error: {}".format(exc), "DEBUG")
 
@@ -290,7 +307,7 @@ class MediaHubDetailDialog(_BaseWindowXMLDialog):
                 if 0 <= pos < len(self._season_choices):
                     chosen = self._season_choices[pos]
                     self._selected_season = chosen
-                    self._populate_seasons_and_episodes()
+                    self._populate_seasons_and_episodes(force_focus=True)
             except Exception:
                 pass
             return
@@ -429,6 +446,8 @@ class MediaHubWindow(_BaseWindowXML):
     # ------------------------------------------------------------------
 
     def _refresh_continue_watching(self) -> None:
+        if self._closed:
+            return
         history = self.storage.get_history(limit=20)
         with self._data_lock:
             self._rows_data["continue"] = history
@@ -442,16 +461,19 @@ class MediaHubWindow(_BaseWindowXML):
 
     def _render_row(self, row_key: str) -> None:
         ctrl_id = ROW_CONTROLS.get(row_key)
-        if not ctrl_id:
+        if not ctrl_id or self._closed:
             return
         with self._data_lock:
             items = list(self._rows_data.get(row_key, []))
 
         try:
             ctrl = self.getControl(ctrl_id)
+            prev_pos = ctrl.getSelectedPosition()
             ctrl.reset()
             for it in items:
                 ctrl.addItem(_media_to_listitem(it, storage=self.storage))
+            if items and 0 <= prev_pos < len(items):
+                ctrl.selectItem(prev_pos)
         except Exception as exc:
             _log("Render error for row {}: {}".format(row_key, exc), "DEBUG")
 
@@ -518,8 +540,18 @@ class MediaHubWindow(_BaseWindowXML):
 
     def _sync_hero_from_control(self, control_id: int) -> None:
         item = self._get_selected_item_for_control(control_id)
-        if item is not None:
-            self._update_hero(item)
+        if item is None:
+            return
+        if control_id == CTRL_SEARCH_PANEL and self._search_overlay_open:
+            meta = item.format_meta_line()
+            preview = "{}  •  {}{}".format(
+                item.source.upper(),
+                meta + "  •  " if meta else "",
+                (item.plot or item.subtitle)[:120],
+            )
+            self.setProperty("Search.Subheader", preview)
+            return
+        self._update_hero(item)
 
     def _get_selected_item_for_control(self, control_id: int) -> Optional[MediaItem]:
         if control_id == CTRL_SEARCH_PANEL:

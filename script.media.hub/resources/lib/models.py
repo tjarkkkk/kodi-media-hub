@@ -95,6 +95,7 @@ class MediaItem:
     resume_position: float = 0.0
     resume_percent: int = 0
     adapter_id: str = ""
+    is_series: bool = False
     episodes: List["MediaItem"] = field(default_factory=list)
     extra: Dict[str, Any] = field(default_factory=dict)
 
@@ -112,7 +113,9 @@ class MediaItem:
     @property
     def is_series_container(self) -> bool:
         """True when this item represents a grouped series/show with selectable episodes."""
-        return bool(self.series_id) and (len(self.episodes) > 1 or (not self.stream_url and self.category == CAT_SERIES))
+        return bool(self.is_series) or (
+            bool(self.series_id) and (len(self.episodes) > 1 or (not self.stream_url and self.category == CAT_SERIES))
+        )
 
     @property
     def episode_code(self) -> str:
@@ -192,6 +195,7 @@ class MediaItem:
             "resume_position": float(self.resume_position or 0.0),
             "resume_percent": int(self.resume_percent or 0),
             "adapter_id": self.adapter_id,
+            "is_series": bool(self.is_series),
             "extra": self.extra if isinstance(self.extra, dict) else {},
         }
         if include_episodes and self.episodes:
@@ -226,6 +230,7 @@ class MediaItem:
             resume_position=float(data.get("resume_position") or 0.0),
             resume_percent=int(data.get("resume_percent") or 0),
             adapter_id=str(data.get("adapter_id", "")),
+            is_series=bool(data.get("is_series", False)),
             episodes=episodes,
             extra=dict(data.get("extra") or {}),
         )

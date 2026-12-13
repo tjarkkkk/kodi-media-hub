@@ -66,8 +66,15 @@ _RE_STAFFEL = re.compile(r"\bStaffel\s*0*(\d{1,2})\b", re.IGNORECASE)
 _RE_PAREN_FRAC = re.compile(r"\(\s*0*(\d{1,3})\s*/\s*\d{1,3}\s*\)")
 _RE_PAREN_NUM = re.compile(r"\(\s*0*(\d{1,3})\s*\)$")
 
-# Filter out non-playable sign-language/audio-description duplicates if main version exists
-_SKIP_TITLE_MARKERS = ("gebärdensprache", "audiodeskription", "hörfassung", "klare sprache")
+# Filter out non-playable sign-language/audio-description/OV duplicates if main version exists
+_SKIP_TITLE_MARKERS = (
+    "gebärdensprache",
+    "audiodeskription",
+    "hörfassung",
+    "klare sprache",
+    "(originalversion)",
+    "(ov)",
+)
 
 _DOKU_KEYWORDS = (
     "doku",
@@ -355,6 +362,7 @@ class MediathekViewAdapter(BaseAdapter):
                 episode=len(unique_eps),
                 timestamp=max(ep.timestamp for ep in unique_eps),
                 adapter_id=self.adapter_id,
+                is_series=True,
                 episodes=unique_eps,
                 extra={
                     "topic": topic,

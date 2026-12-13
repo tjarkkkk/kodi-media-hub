@@ -44,7 +44,19 @@ def run_service() -> None:
     delay = _get_autostart_delay(addon)
     monitor = xbmc.Monitor()
 
-    # Wait briefly for Kodi Home / skin initialization on Xbox before launching Media Hub
+    # Wait until Kodi's Home Window (10000) is active on Xbox cold boot (max 15s)
+    waited = 0.0
+    while waited < 15.0 and not monitor.abortRequested():
+        try:
+            if xbmcgui.getCurrentWindowId() == 10000:
+                break
+        except Exception:
+            break
+        if monitor.waitForAbort(0.5):
+            return
+        waited += 0.5
+
+    # Additional user-configured startup delay
     if monitor.waitForAbort(delay):
         return
 

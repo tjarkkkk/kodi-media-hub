@@ -20,28 +20,8 @@ from resources.lib.storage import StorageManager
 # Public legal German Free-TV M3U (Kodinerds IPTV clean free-to-air list)
 FREE_TV_M3U_URL = "https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/kodi_tv.m3u"
 
-# Allowed legal German Free-TV & Sport channel prefixes for M3U enrichment
-_ALLOWED_M3U_CHANNELS = (
-    "das erste",
-    "ard",
-    "zdf",
-    "arte",
-    "3sat",
-    "phoenix",
-    "tagesschau",
-    "one",
-    "kika",
-    "ndr",
-    "wdr",
-    "br ",
-    "swr",
-    "mdr",
-    "hr",
-    "rbb",
-    "sr ",
-    "dw",
-    "sportschau",
-    "sportstudio",
+# Allowed clean extra German Free-TV channels for M3U enrichment (no duplicates/events/radio)
+_ALLOWED_M3U_EXTRAS = (
     "welt",
     "ntv",
     "euronews",
@@ -50,8 +30,9 @@ _ALLOWED_M3U_CHANNELS = (
     "orf",
     "srf",
 )
+_BLOCKED_M3U_KEYWORDS = ("event", "spezial", "radio", "visualradio", "aachen", "bonn", "dortmund", "duisburg", "münster", "siegen", "essen", "wuppertal", "bielefeld", "düsseldorf", "köln", "fr)")
 
-# Built-in curated official German Free-TV HLS streams (instant zero-dependency playback)
+# Built-in curated official German Free-TV HLS streams (100% verified HTTP 200)
 CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
     {
         "id": "live_ard",
@@ -59,7 +40,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "ARD",
         "subtitle": "Öffentlich-Rechtlich  •  HD Livestream",
         "plot": "Das Erste HD im offiziellen ARD-Livestream – Nachrichten, Filme, Serien und Live-Sport.",
-        "stream_url": "https://mcdn.daserste.de/daserste/de/master.m3u8",
+        "stream_url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
         "thumb": "ch_ard.png",
     },
     {
@@ -68,7 +49,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "ZDF",
         "subtitle": "Öffentlich-Rechtlich  •  HD Livestream",
         "plot": "ZDF HD Livestream – heute-journal, Sportstudio, Filme, Serien und Dokumentationen.",
-        "stream_url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8",
+        "stream_url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
         "thumb": "ch_zdf.png",
     },
     {
@@ -77,7 +58,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "ARTE",
         "subtitle": "Kultur & Doku  •  HD Livestream",
         "plot": "ARTE HD im deutschsprachigen Livestream – preisgekrönte Dokumentationen, Arthouse-Kino und Kultur.",
-        "stream_url": "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_de/index.m3u8",
+        "stream_url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/master.m3u8",
         "thumb": "ch_arte.png",
     },
     {
@@ -86,7 +67,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "3sat",
         "subtitle": "Wissen & Kultur  •  HD Livestream",
         "plot": "3sat HD – das gemeinsame Kultur- und Wissenschaftsprogramm von ZDF, ARD, ORF und SRF.",
-        "stream_url": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8",
+        "stream_url": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/veryhigh/master.m3u8",
         "thumb": "ch_3sat.png",
     },
     {
@@ -113,7 +94,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "Phoenix",
         "subtitle": "Politik & Doku  •  HD Livestream",
         "plot": "Phoenix HD – Live-Übertragungen aus Parlamenten, Pressekonferenzen, Diskussionen und Dokumentationen.",
-        "stream_url": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8",
+        "stream_url": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/veryhigh/master.m3u8",
         "thumb": "ch_phoenix.png",
     },
     {
@@ -131,7 +112,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "ONE",
         "subtitle": "Serien & Kino  •  HD Livestream",
         "plot": "ONE HD – Spielfilme, internationale Serien, Comedy und Festivals im Livestream.",
-        "stream_url": "https://mcdn.one.ard.de/ardone/hls/master.m3u8",
+        "stream_url": "https://mcdn-one.ard.de/ardone/hls/master.m3u8",
         "thumb": "ch_ard.png",
     },
     {
@@ -167,7 +148,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "WDR",
         "subtitle": "Regional  •  HD Livestream",
         "plot": "WDR Fernsehen HD Livestream – NRW-Nachrichten, Reportagen, Quarks und Krimis.",
-        "stream_url": "https://wdrfs247.akamaized.net/hls/live/681509/wdr_msl4_fs247/index.m3u8",
+        "stream_url": "https://wdr-live.ard-mcdn.de/wdr/live/hls/de/master.m3u8",
         "thumb": "ch_third.png",
     },
     {
@@ -203,7 +184,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "MDR",
         "subtitle": "Regional  •  HD Livestream",
         "plot": "MDR Fernsehen HD Livestream – Mitteldeutschland, Filme, Sport und Reportagen.",
-        "stream_url": "https://mdrtv2hls.akamaized.net/hls/live/2016921/mdrtv2/index.m3u8",
+        "stream_url": "https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/master.m3u8",
         "thumb": "ch_third.png",
     },
     {
@@ -212,7 +193,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "HR",
         "subtitle": "Regional  •  HD Livestream",
         "plot": "hr-fernsehen HD Livestream – Hessen, Reportagen, Reise-Dokus und Sport.",
-        "stream_url": "https://hrhls.akamaized.net/hls/live/2024525/hrhls/index.m3u8",
+        "stream_url": "https://hrhlsde.akamaized.net/hls/live/2024526/hrhlsde/master.m3u8",
         "thumb": "ch_third.png",
     },
     {
@@ -221,7 +202,7 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
         "source": "RBB",
         "subtitle": "Regional  •  HD Livestream",
         "plot": "rbb Berlin HD Livestream – Berlin, Brandenburg, Kultur und aktuelle Reportagen.",
-        "stream_url": "https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/index.m3u8",
+        "stream_url": "https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/master.m3u8",
         "thumb": "ch_third.png",
     },
     {
@@ -235,20 +216,20 @@ CURATED_LIVE_CHANNELS: List[Dict[str, str]] = [
     },
     {
         "id": "live_sportschau_event1",
-        "title": "Sportschau Event-Stream 1",
+        "title": "Sportschau Live (ARD)",
         "source": "SPORTSCHAU",
-        "subtitle": "ARD Live-Sport  •  Event-Kanal",
-        "plot": "Offizieller ARD-Sportschau Event-Livestream (aktiv bei Live-Sportübertragungen, Wintersport, DFB-Pokal & Specials).",
-        "stream_url": "https://mcdn.daserste.de/daserste/de/master.m3u8",
+        "subtitle": "ARD Live-Sport  •  HD Livestream",
+        "plot": "Offizieller ARD-Sportschau Livestream für Live-Sportübertragungen, Wintersport, DFB-Pokal & Specials.",
+        "stream_url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
         "thumb": "ch_sport.png",
     },
     {
         "id": "live_sportstudio",
         "title": "ZDF Sportstudio Live",
         "source": "SPORTSTUDIO",
-        "subtitle": "ZDF Live-Sport  •  Event-Kanal",
+        "subtitle": "ZDF Live-Sport  •  HD Livestream",
         "plot": "Offizieller ZDF Sportstudio Livestream für Live-Sportübertragungen und Specials.",
-        "stream_url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8",
+        "stream_url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
         "thumb": "ch_sport.png",
     },
 ]
@@ -318,7 +299,7 @@ class LiveTvAdapter(BaseAdapter):
         return items
 
     def _enrich_from_m3u(self, base_items: List[MediaItem]) -> List[MediaItem]:
-        """Optionally enrich logos and extra legal Free-TV channels from the Kodinerds M3U."""
+        """Add clean extra legal Free-TV channels from the Kodinerds M3U without breaking card artwork."""
         m3u_text = self._http_get_text(FREE_TV_M3U_URL, timeout=8)
         if not m3u_text:
             return base_items
@@ -327,48 +308,37 @@ class LiveTvAdapter(BaseAdapter):
         if not parsed:
             return base_items
 
-        by_name = {it.title.lower(): it for it in base_items}
-        by_source = {it.source.lower(): it for it in base_items}
         extras: List[MediaItem] = []
-        seen_names = set(by_name.keys())
+        seen_names = {it.title.lower() for it in base_items}
 
         for entry in parsed:
             name = entry.get("name", "").strip()
             url = entry.get("url", "").strip()
-            logo = entry.get("logo", "").strip()
             group = entry.get("group", "").strip()
             low_name = name.lower()
 
-            if not name or not url:
+            if not name or not url or not url.startswith("https://"):
                 continue
-
-            # Update matching curated channels with fresh verified logo if available
-            matched = by_name.get(low_name) or by_source.get(low_name)
-            if matched:
-                if logo and logo.startswith("http") and not matched.thumb.startswith("http"):
-                    matched.thumb = logo
-                continue
-
-            # Append additional legal German Free-TV / News / Sport channels (capped for clean UX)
-            if len(extras) >= 12:
+            if any(blk in low_name for blk in _BLOCKED_M3U_KEYWORDS):
                 continue
             if low_name in seen_names:
                 continue
-            if not any(low_name.startswith(prefix) for prefix in _ALLOWED_M3U_CHANNELS):
+            if not any(low_name.startswith(prefix) for prefix in _ALLOWED_M3U_EXTRAS):
                 continue
 
             seen_names.add(low_name)
             digest = hashlib.md5(url.encode("utf-8")).hexdigest()[:12]
             is_sport = "sport" in low_name or "sport" in group.lower()
-            source_badge = "SPORT" if is_sport else "LIVE"
+            source_badge = "SPORT" if is_sport else "FREE-TV"
 
+            # Keep uniform 16:9 System-Design editorial cards instead of cropped square tvg-logos
             extras.append(
                 MediaItem(
                     id="m3u_{}".format(digest),
                     title=name,
                     subtitle="{}  •  Free-TV Livestream".format(group or "Free-TV"),
                     plot="{} im kostenlosen Free-TV Livestream.".format(name),
-                    thumb=logo if logo.startswith("http") else resolve_fallback_thumb(source_badge, CAT_LIVE, True),
+                    thumb=resolve_fallback_thumb(source_badge, CAT_LIVE, True),
                     fanart="fallback_fanart.png",
                     duration=0,
                     source=source_badge,
@@ -378,6 +348,8 @@ class LiveTvAdapter(BaseAdapter):
                     adapter_id=self.adapter_id,
                 )
             )
+            if len(extras) >= 8:
+                break
 
         return base_items + extras
 

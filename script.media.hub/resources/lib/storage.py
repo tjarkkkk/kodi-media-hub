@@ -20,6 +20,7 @@ from resources.lib import ADDON_ID
 from resources.lib.models import MediaItem
 
 DEFAULT_CACHE_TTL = 1800  # 30 minutes
+CACHE_SCHEMA_VERSION = "v12"
 MIN_RESUME_SECONDS = 15.0
 COMPLETE_THRESHOLD_RATIO = 0.92
 
@@ -84,9 +85,10 @@ class StorageManager:
     # ------------------------------------------------------------------
 
     def _cache_file_for_key(self, key: str) -> str:
-        digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:32]
+        versioned = "{}:{}".format(CACHE_SCHEMA_VERSION, key)
+        digest = hashlib.sha256(versioned.encode("utf-8")).hexdigest()[:32]
         safe_prefix = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in key[:24])
-        return os.path.join(self.cache_dir, "{}_{}.json".format(safe_prefix, digest))
+        return os.path.join(self.cache_dir, "{}_{}_{}.json".format(CACHE_SCHEMA_VERSION, safe_prefix, digest))
 
     def get_cache(self, key: str, ttl: Optional[int] = None) -> Optional[Any]:
         """Retrieve cached data if present and within TTL."""

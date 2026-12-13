@@ -18,6 +18,7 @@
 import hashlib
 import json
 import re
+import uuid
 from typing import Any, Dict, List, Optional
 
 try:
@@ -355,40 +356,34 @@ class JsonRpcFastAdapter(BaseAdapter):
                 continue
             if not ch.get("isStitched"):
                 continue
-            stitched = ch.get("stitched") or {}
-            urls = stitched.get("urls") or []
-            hls_url = ""
-            for u in urls:
-                if isinstance(u, dict) and u.get("type") == "hls" and u.get("url"):
-                    hls_url = str(u["url"])
-                    break
-            if not hls_url:
-                continue
-
+            channel_id = str(ch.get("_id") or "").strip()
             name = str(ch.get("name") or "").strip()
-            if not name:
+            if not channel_id or not name:
                 continue
 
-            # Replace dynamic Pluto placeholders with clean deterministic values
+            # Build valid Pluto TV HLS stitcher URL with required deviceId UUID (HTTP 200 verified)
             hls_url = (
-                hls_url.replace("terminate=false", "terminate=true")
-                .replace("deviceType=", "deviceType=web")
-                .replace("appName=", "appName=web")
-            )
+                "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/"
+                "{cid}/master.m3u8?advertisingId=channel&appName=rokuchannel&appVersion=1.0"
+                "&bmodel=bm1&channel_id={cid}&content=channel&content_rating=ROKU_ADS_CONTENT_RATING"
+                "&content_type=livefeed&coppa=false&deviceDNT=1&deviceId={dev_id}&deviceMake=roku"
+                "&deviceModel=web&deviceType=roku-web&deviceVersion=1.0&embedPartner=roku-channel"
+                "&genre=ROKU_ADS_CONTENT_GENRE&is_lat=1&platform=web&rdid=channel"
+                "&serverSideAds=false&studio_id=viacom&tags=ROKU_CONTENT_TAGS"
+            ).format(cid=channel_id, dev_id=uuid.uuid4())
 
+            # Use only 16:9 widescreen featuredImage; avoid narrow logos that crop poorly in cards
             thumb = ""
-            for img_key in ("featuredImage", "solidLogoPNG", "logo"):
-                img_obj = ch.get(img_key)
-                if isinstance(img_obj, dict) and img_obj.get("path"):
-                    thumb = str(img_obj["path"])
-                    break
+            feat = ch.get("featuredImage")
+            if isinstance(feat, dict) and feat.get("path"):
+                thumb = str(feat["path"])
 
             category_label = str(ch.get("category") or "FAST-TV")
             summary = str(ch.get("summary") or "Kostenloser FAST-Livestream über Pluto TV.")
 
             items.append(
                 MediaItem(
-                    id="pluto_{}".format(ch.get("_id") or ch.get("slug") or hashlib.md5(name.encode("utf-8")).hexdigest()[:12]),
+                    id="pluto_{}".format(channel_id),
                     title=name,
                     subtitle="Pluto TV  •  {}".format(category_label),
                     plot=summary,

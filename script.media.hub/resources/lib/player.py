@@ -174,13 +174,13 @@ class MediaHubPlayer(_BasePlayer):
                 cur_time = float(self.getTime())
                 tot_time = float(self.getTotalTime())
                 with self._state_lock:
-                    if cur_time > 0:
+                    if 0.0 < cur_time < 86400.0:
                         self._last_position = cur_time
-                    if tot_time > 0:
+                    if 0.0 < tot_time < 86400.0:
                         self._total_duration = tot_time
             except Exception:
                 pass
-            if monitor.waitForAbort(4.0):
+            if monitor.waitForAbort(2.0):
                 break
 
     # ------------------------------------------------------------------
