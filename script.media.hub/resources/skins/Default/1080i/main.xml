@@ -1,0 +1,1642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">202</defaultcontrol>
+    <coordinates>
+        <system>1</system>
+        <left>0</left>
+        <top>0</top>
+    </coordinates>
+    <controls>
+        <!-- Base Midnight Background -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <texture>bg_dark.png</texture>
+        </control>
+
+        <!-- ================================================================ -->
+        <!-- TOP HERO BANNER (~45% height)                                    -->
+        <!-- ================================================================ -->
+        <control type="group" id="100">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>560</height>
+
+            <!-- Dynamic High-Res Fanart -->
+            <control type="image" id="101">
+                <left>0</left>
+                <top>0</top>
+                <width>1920</width>
+                <height>560</height>
+                <aspectratio aligny="top">scale</aspectratio>
+                <fadetime>260</fadetime>
+                <texture fallback="fallback_fanart.png">$INFO[Window.Property(Hero.Fanart)]</texture>
+            </control>
+
+            <!-- Dark Left Scrim for Crisp Typography -->
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>1380</width>
+                <height>560</height>
+                <texture>hero_gradient_left.png</texture>
+            </control>
+
+            <!-- Dark Bottom Scrim Merging into Row Area -->
+            <control type="image">
+                <left>0</left>
+                <top>180</top>
+                <width>1920</width>
+                <height>380</height>
+                <texture>hero_gradient_bottom.png</texture>
+            </control>
+
+            <!-- Top Branding & Status Strip -->
+            <control type="label">
+                <left>70</left>
+                <top>26</top>
+                <width>340</width>
+                <height>38</height>
+                <font>font16</font>
+                <textcolor>FF60A5FA</textcolor>
+                <label>MEDIA HUB</label>
+            </control>
+            <control type="label">
+                <left>270</left>
+                <top>30</top>
+                <width>700</width>
+                <height>32</height>
+                <font>font12</font>
+                <textcolor>FF94A3B8</textcolor>
+                <label>$INFO[Window.Property(Header.Status)]</label>
+            </control>
+            <control type="label">
+                <left>1220</left>
+                <top>28</top>
+                <width>630</width>
+                <height>34</height>
+                <align>right</align>
+                <font>font12</font>
+                <textcolor>FFCBD5E1</textcolor>
+                <label>$INFO[Window.Property(Status.Loading)]</label>
+            </control>
+
+            <!-- Hero Badges Row (LIVE + Source + Meta) -->
+            <control type="group">
+                <left>70</left>
+                <top>92</top>
+                <width>1180</width>
+                <height>38</height>
+
+                <!-- Red LIVE Indicator -->
+                <control type="group">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>116</width>
+                    <height>34</height>
+                    <visible>!String.IsEmpty(Window.Property(Hero.IsLive))</visible>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>116</width>
+                        <height>34</height>
+                        <texture border="8">badge_live.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>116</width>
+                        <height>34</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <label>● LIVE</label>
+                    </control>
+                </control>
+
+                <!-- Source Badge (shifted right when LIVE badge is shown) -->
+                <control type="group">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>170</width>
+                    <height>34</height>
+                    <visible>String.IsEmpty(Window.Property(Hero.IsLive)) + !String.IsEmpty(Window.Property(Hero.Source))</visible>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>170</width>
+                        <height>34</height>
+                        <texture border="8">badge_source.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>8</left>
+                        <top>0</top>
+                        <width>154</width>
+                        <height>34</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <textcolor>FFF8FAFC</textcolor>
+                        <label>$INFO[Window.Property(Hero.Source)]</label>
+                    </control>
+                </control>
+                <control type="group">
+                    <left>128</left>
+                    <top>0</top>
+                    <width>170</width>
+                    <height>34</height>
+                    <visible>!String.IsEmpty(Window.Property(Hero.IsLive)) + !String.IsEmpty(Window.Property(Hero.Source))</visible>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>170</width>
+                        <height>34</height>
+                        <texture border="8">badge_source.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>8</left>
+                        <top>0</top>
+                        <width>154</width>
+                        <height>34</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <textcolor>FFF8FAFC</textcolor>
+                        <label>$INFO[Window.Property(Hero.Source)]</label>
+                    </control>
+                </control>
+
+                <!-- Duration / Broadcast Metadata -->
+                <control type="label">
+                    <left>316</left>
+                    <top>0</top>
+                    <width>840</width>
+                    <height>34</height>
+                    <aligny>center</aligny>
+                    <font>font13</font>
+                    <textcolor>FFCBD5E1</textcolor>
+                    <visible>!String.IsEmpty(Window.Property(Hero.IsLive))</visible>
+                    <label>$INFO[Window.Property(Hero.Meta)]</label>
+                </control>
+                <control type="label">
+                    <left>188</left>
+                    <top>0</top>
+                    <width>880</width>
+                    <height>34</height>
+                    <aligny>center</aligny>
+                    <font>font13</font>
+                    <textcolor>FFCBD5E1</textcolor>
+                    <visible>String.IsEmpty(Window.Property(Hero.IsLive))</visible>
+                    <label>$INFO[Window.Property(Hero.Meta)]</label>
+                </control>
+            </control>
+
+            <!-- Hero Title -->
+            <control type="label" id="102">
+                <left>70</left>
+                <top>142</top>
+                <width>1180</width>
+                <height>60</height>
+                <font>font30_title</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <scroll>true</scroll>
+                <label>$INFO[Window.Property(Hero.Title)]</label>
+            </control>
+
+            <!-- Hero Subtitle -->
+            <control type="label" id="103">
+                <left>70</left>
+                <top>204</top>
+                <width>1120</width>
+                <height>34</height>
+                <font>font14</font>
+                <textcolor>FF93C5FD</textcolor>
+                <label>$INFO[Window.Property(Hero.Subtitle)]</label>
+            </control>
+
+            <!-- Hero 3-Line Plot Summary -->
+            <control type="textbox" id="104">
+                <left>70</left>
+                <top>246</top>
+                <width>1040</width>
+                <height>120</height>
+                <font>font13</font>
+                <textcolor>FFE2E8F0</textcolor>
+                <autoscroll>false</autoscroll>
+                <label>$INFO[Window.Property(Hero.Plot)]</label>
+            </control>
+        </control>
+
+        <!-- ================================================================ -->
+        <!-- MIDDLE ACTION & FILTER BAR                                       -->
+        <!-- ================================================================ -->
+        <control type="grouplist" id="200">
+            <left>70</left>
+            <top>418</top>
+            <width>1780</width>
+            <height>60</height>
+            <orientation>horizontal</orientation>
+            <itemgap>14</itemgap>
+            <ondown>300</ondown>
+            <visible>String.IsEmpty(Window.Property(Overlay.Search.Visible))</visible>
+
+            <control type="button" id="201">
+                <width>190</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>Suche</label>
+            </control>
+
+            <control type="button" id="202">
+                <width>160</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>$INFO[Window.Property(Filter.Label.all)]</label>
+            </control>
+
+            <control type="button" id="203">
+                <width>240</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>$INFO[Window.Property(Filter.Label.live)]</label>
+            </control>
+
+            <control type="button" id="204">
+                <width>170</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>$INFO[Window.Property(Filter.Label.series)]</label>
+            </control>
+
+            <control type="button" id="205">
+                <width>240</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>$INFO[Window.Property(Filter.Label.doku)]</label>
+            </control>
+
+            <control type="button" id="206">
+                <width>165</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>$INFO[Window.Property(Filter.Label.movie)]</label>
+            </control>
+
+            <control type="button" id="207">
+                <width>185</width>
+                <height>54</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFCBD5E1</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <label>Quellen</label>
+            </control>
+        </control>
+
+        <!-- ================================================================ -->
+        <!-- LOWER CONTENT AREA (~55% height) - VERTICALLY SCROLLABLE ROWS    -->
+        <!-- ================================================================ -->
+        <control type="grouplist" id="300">
+            <left>0</left>
+            <top>494</top>
+            <width>1920</width>
+            <height>576</height>
+            <orientation>vertical</orientation>
+            <itemgap>12</itemgap>
+            <scrolltime>220</scrolltime>
+            <onup>200</onup>
+            <visible>String.IsEmpty(Window.Property(Overlay.Search.Visible))</visible>
+
+            <!-- ROW 1: Weiterschauen (hidden automatically when empty) -->
+            <control type="group" id="310">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Continue.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>800</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Weiterschauen</label>
+                </control>
+
+                <control type="list" id="311">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>94</top>
+                                <width>336</width>
+                                <height>96</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>234</left>
+                                <top>10</top>
+                                <width>96</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>236</left>
+                                <top>10</top>
+                                <width>92</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>134</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>160</top>
+                                <width>312</width>
+                                <height>20</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Property(ProgressText)]</label>
+                            </control>
+                            <control type="progress">
+                                <left>12</left>
+                                <top>182</top>
+                                <width>316</width>
+                                <height>6</height>
+                                <texturebg border="3">progress_bg.png</texturebg>
+                                <midtexture border="3">progress_fill.png</midtexture>
+                                <info>ListItem.PercentPlayed</info>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>94</top>
+                                <width>336</width>
+                                <height>96</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>234</left>
+                                <top>10</top>
+                                <width>96</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>236</left>
+                                <top>10</top>
+                                <width>92</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>134</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>160</top>
+                                <width>312</width>
+                                <height>20</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Property(ProgressText)]</label>
+                            </control>
+                            <control type="progress">
+                                <left>12</left>
+                                <top>182</top>
+                                <width>316</width>
+                                <height>6</height>
+                                <texturebg border="3">progress_bg.png</texturebg>
+                                <midtexture border="3">progress_fill.png</midtexture>
+                                <info>ListItem.PercentPlayed</info>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!-- ROW 2: Jetzt Live & Sport -->
+            <control type="group" id="320">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Live.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>800</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Jetzt Live &amp; Sport</label>
+                </control>
+
+                <control type="list" id="321">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_live.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>82</width>
+                                <height>26</height>
+                                <texture border="6">badge_live.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>82</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>● LIVE</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_live.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>82</width>
+                                <height>26</height>
+                                <texture border="6">badge_live.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>82</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>● LIVE</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!-- ROW 3: Top-Highlights (Alle Quellen) -->
+            <control type="group" id="330">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Highlights.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>900</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Top-Highlights (Alle Quellen)</label>
+                </control>
+
+                <control type="list" id="331">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!-- ROW 4: Serien & Reihen -->
+            <control type="group" id="340">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Series.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>900</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Serien &amp; Reihen</label>
+                </control>
+
+                <control type="list" id="341">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>118</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>10</top>
+                                <width>114</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Property(BadgeText)]</label>
+                            </control>
+                            <control type="image">
+                                <left>234</left>
+                                <top>10</top>
+                                <width>96</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>236</left>
+                                <top>10</top>
+                                <width>92</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_series.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>10</top>
+                                <width>118</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>10</top>
+                                <width>114</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Property(BadgeText)]</label>
+                            </control>
+                            <control type="image">
+                                <left>234</left>
+                                <top>10</top>
+                                <width>96</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>236</left>
+                                <top>10</top>
+                                <width>92</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!-- ROW 5: Dokus, Reportagen & Wissen -->
+            <control type="group" id="350">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Doku.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>900</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Dokus, Reportagen &amp; Wissen</label>
+                </control>
+
+                <control type="list" id="351">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_doku.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_doku.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!-- ROW 6: Filme & Free-Cinema -->
+            <control type="group" id="360">
+                <width>1920</width>
+                <height>278</height>
+                <visible>!String.IsEmpty(Window.Property(Row.Movies.Visible))</visible>
+
+                <control type="label">
+                    <left>70</left>
+                    <top>4</top>
+                    <width>900</width>
+                    <height>34</height>
+                    <font>font16</font>
+                    <textcolor>FFF8FAFC</textcolor>
+                    <label>Filme &amp; Free-Cinema</label>
+                </control>
+
+                <control type="list" id="361">
+                    <left>56</left>
+                    <top>42</top>
+                    <width>1820</width>
+                    <height>232</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime>180</scrolltime>
+                    <itemlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_fast.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFF8FAFC</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF94A3B8</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="364" height="232">
+                        <control type="group">
+                            <left>14</left>
+                            <top>10</top>
+                            <width>340</width>
+                            <height>204</height>
+                            <animation effect="zoom" start="100" end="105" center="auto" time="150" tween="sine" easing="out">Focus</animation>
+                            <control type="image">
+                                <left>0</left>
+                                <top>0</top>
+                                <width>340</width>
+                                <height>192</height>
+                                <texture border="12">card_bg.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>2</top>
+                                <width>336</width>
+                                <height>188</height>
+                                <aspectratio>scale</aspectratio>
+                                <texture fallback="ch_fast.png">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="image">
+                                <left>2</left>
+                                <top>96</top>
+                                <width>336</width>
+                                <height>94</height>
+                                <texture>card_overlay_bottom.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>226</left>
+                                <top>10</top>
+                                <width>104</width>
+                                <height>26</height>
+                                <texture border="6">badge_source.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>228</left>
+                                <top>10</top>
+                                <width>100</width>
+                                <height>26</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(Source)]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>136</top>
+                                <width>312</width>
+                                <height>28</height>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <scroll>true</scroll>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>14</left>
+                                <top>163</top>
+                                <width>312</width>
+                                <height>22</height>
+                                <font>font12</font>
+                                <textcolor>FF93C5FD</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="image">
+                                <left>-4</left>
+                                <top>-4</top>
+                                <width>348</width>
+                                <height>200</height>
+                                <texture border="16">card_focus.png</texture>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+        </control>
+
+        <!-- ================================================================ -->
+        <!-- GLOBAL SEARCH RESULTS OVERLAY (BACK closes this first)           -->
+        <!-- ================================================================ -->
+        <control type="group" id="500">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <visible>!String.IsEmpty(Window.Property(Overlay.Search.Visible))</visible>
+
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>1920</width>
+                <height>1080</height>
+                <texture>modal_scrim.png</texture>
+            </control>
+
+            <control type="image">
+                <left>70</left>
+                <top>60</top>
+                <width>1780</width>
+                <height>960</height>
+                <texture border="24">modal_bg.png</texture>
+            </control>
+
+            <control type="label">
+                <left>114</left>
+                <top>92</top>
+                <width>1200</width>
+                <height>46</height>
+                <font>font24_title</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window.Property(Search.Header)]</label>
+            </control>
+
+            <control type="button" id="503">
+                <left>1340</left>
+                <top>88</top>
+                <width>220</width>
+                <height>52</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <onright>501</onright>
+                <ondown>502</ondown>
+                <label>Neue Suche</label>
+            </control>
+
+            <control type="button" id="501">
+                <left>1580</left>
+                <top>88</top>
+                <width>220</width>
+                <height>52</height>
+                <font>font13</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFF8FAFC</textcolor>
+                <focusedcolor>FF0B0D14</focusedcolor>
+                <texturefocus border="24">btn_focus.png</texturefocus>
+                <texturenofocus border="24">btn_bg.png</texturenofocus>
+                <onleft>503</onleft>
+                <ondown>502</ondown>
+                <label>Schließen (B)</label>
+            </control>
+
+            <control type="label">
+                <left>114</left>
+                <top>146</top>
+                <width>1660</width>
+                <height>30</height>
+                <font>font13</font>
+                <textcolor>FF93C5FD</textcolor>
+                <label>$INFO[Window.Property(Search.Subheader)]</label>
+            </control>
+
+            <control type="panel" id="502">
+                <left>100</left>
+                <top>196</top>
+                <width>1720</width>
+                <height>796</height>
+                <orientation>vertical</orientation>
+                <scrolltime>180</scrolltime>
+                <onup>501</onup>
+                <itemlayout width="430" height="252">
+                    <control type="group">
+                        <left>15</left>
+                        <top>10</top>
+                        <width>400</width>
+                        <height>226</height>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>400</width>
+                            <height>226</height>
+                            <texture border="12">card_bg.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>2</left>
+                            <top>2</top>
+                            <width>396</width>
+                            <height>222</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                        </control>
+                        <control type="image">
+                            <left>2</left>
+                            <top>120</top>
+                            <width>396</width>
+                            <height>104</height>
+                            <texture>card_overlay_bottom.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>280</left>
+                            <top>10</top>
+                            <width>110</width>
+                            <height>26</height>
+                            <texture border="6">badge_source.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>282</left>
+                            <top>10</top>
+                            <width>106</width>
+                            <height>26</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>FFF8FAFC</textcolor>
+                            <label>$INFO[ListItem.Property(Source)]</label>
+                        </control>
+                        <control type="label">
+                            <left>14</left>
+                            <top>160</top>
+                            <width>372</width>
+                            <height>30</height>
+                            <font>font13</font>
+                            <textcolor>FFF8FAFC</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>14</left>
+                            <top>190</top>
+                            <width>372</width>
+                            <height>24</height>
+                            <font>font12</font>
+                            <textcolor>FF94A3B8</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="430" height="252">
+                    <control type="group">
+                        <left>15</left>
+                        <top>10</top>
+                        <width>400</width>
+                        <height>226</height>
+                        <animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" easing="out">Focus</animation>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>400</width>
+                            <height>226</height>
+                            <texture border="12">card_bg.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>2</left>
+                            <top>2</top>
+                            <width>396</width>
+                            <height>222</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture fallback="fallback_thumb.png">$INFO[ListItem.Art(thumb)]</texture>
+                        </control>
+                        <control type="image">
+                            <left>2</left>
+                            <top>120</top>
+                            <width>396</width>
+                            <height>104</height>
+                            <texture>card_overlay_bottom.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>280</left>
+                            <top>10</top>
+                            <width>110</width>
+                            <height>26</height>
+                            <texture border="6">badge_source.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>282</left>
+                            <top>10</top>
+                            <width>106</width>
+                            <height>26</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Property(Source)]</label>
+                        </control>
+                        <control type="label">
+                            <left>14</left>
+                            <top>160</top>
+                            <width>372</width>
+                            <height>30</height>
+                            <font>font13</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <scroll>true</scroll>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>14</left>
+                            <top>190</top>
+                            <width>372</width>
+                            <height>24</height>
+                            <font>font12</font>
+                            <textcolor>FF93C5FD</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                        <control type="image">
+                            <left>-4</left>
+                            <top>-4</top>
+                            <width>408</width>
+                            <height>234</height>
+                            <texture border="16">card_focus.png</texture>
+                        </control>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

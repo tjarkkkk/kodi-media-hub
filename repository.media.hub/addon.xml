@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.media.hub" name="Media Hub Repository" version="1.0.0" provider-name="Media Hub">
+    <extension point="xbmc.addon.repository" name="Media Hub Repository">
+        <dir minversion="20.0.0">
+            <info compressed="false">https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/addons.xml</info>
+            <checksum>https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/addons.xml.md5</checksum>
+            <datadir zip="true">https://YOUR_GITHUB_USER.github.io/YOUR_REPO_NAME/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="de_DE">Offizielles Kodi-Repository für Media Hub</summary>
+        <summary lang="en_GB">Official Kodi Repository for Media Hub</summary>
+        <description lang="de_DE">Stellt das Media Hub Add-on sowie automatische Updates über GitHub Pages bereit.</description>
+        <description lang="en_GB">Provides the Media Hub add-on and automatic updates via GitHub Pages.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.png</fanart>
+        </assets>
+    </extension>
+</addon>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.media.hub" name="Media Hub" version="1.0.0" provider-name="Media Hub">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="script.module.requests" version="2.22.0"/>
+        <import addon="script.module.urllib3" version="1.25.8"/>
+        <import addon="script.module.certifi" version="2019.11.28"/>
+        <import addon="script.module.idna" version="2.8"/>
+        <import addon="script.module.chardet" version="3.0.4"/>
+        <import addon="inputstream.adaptive" version="20.0.0"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="de_DE">Moderner Streaming-Hub für Öffentlich-Rechtliche, kostenlose FAST-Sender und Live-TV</summary>
+        <summary lang="en_GB">Modern Streaming Hub for German Public TV, free FAST channels, and Live TV</summary>
+        <description lang="de_DE">Media Hub bündelt über 20 öffentlich-rechtliche Mediatheken (ARD, ZDF, ARTE, 3sat, Phoenix, KiKA, NDR, WDR, BR, SWR, MDR, HR, RBB, SR, ORF, SRF), kostenlose FAST- &amp; Free-Cinema-Angebote sowie legales deutsches Free-TV Live-Streaming in einer modernen, Controller-optimierten 1080p-Oberfläche.</description>
+        <description lang="en_GB">Media Hub unifies 20+ German public-service media libraries, free FAST/cinema sources, and legal German Free-TV live streams in a sleek, controller-first 1080p interface.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <language>de</language>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.png</fanart>
+        </assets>
+    </extension>
+</addon>
